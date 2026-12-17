@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#166534">
+    <title>Protein Hub AI এজেন্ট | জননী এগস (Janani Eggs)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Bengali & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Bengali"', '"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            green: '#166534',      // Forest Green
+                            greenDark: '#14532d',
+                            greenLight: '#dcfce7',
+                            amber: '#d97706',      // Warm Egg-Yolk Amber
+                            amberLight: '#fef3c7',
+                            cream: '#fdfcf8',      // Clean Cream Background
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+            background-color: #fdfcf8;
+            color: #1c1917;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Hide scrollbars cleanly */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        /* Custom subtle scrollbar for desktop */
+        .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 9999px; }
+
+        /* View transitions */
+        .module-view {
+            display: none;
+            animation: slideFade 0.2s ease-out;
+        }
+        .module-view.active {
+            display: block;
+        }
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typing indicator dots */
+        .typing-dot {
+            animation: bounceDot 1.2s infinite ease-in-out;
+        }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes bounceDot {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-brand-cream min-h-screen flex flex-col md:flex-row">
+
+    <!-- ================= DESKTOP SIDEBAR ================= -->
+    <aside class="hidden md:flex md:flex-col md:w-64 lg:w-72 bg-brand-greenDark text-white shrink-0 h-screen sticky top-0 shadow-xl z-30">
+        <!-- Brand Header -->
+        <div class="p-5 border-b border-green-800/80 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-amber to-amber-500 flex items-center justify-center shadow-lg shrink-0">
+                <i class="fa-solid fa-robot text-white text-xl"></i>
+            </div>
+            <div>
+                <h1 class="text-lg font-extrabold leading-tight tracking-tight">Protein Hub AI</h1>
+                <p class="text-[11px] text-green-200">জননী এগস • বিজনেস এজেন্ট</p>
+            </div>
+        </div>
+
+        <!-- AI Status Card in Sidebar -->
+        <div class="mx-4 mt-4 p-3 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span id="sidebar-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span id="sidebar-status-text" class="text-xs font-bold">AI এজেন্ট: সক্রিয়</span>
+            </div>
+            <button onclick="toggleAgentStatus()" class="text-[10px] font-bold bg-white/20 hover:bg-white/30 px-2.5 py-1 rounded-lg transition">
+                পরিবর্তন
+            </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto custom-scroll">
+            <button onclick="switchModule('dashboard')" id="dnav-dashboard" class="dnav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold bg-white/15 text-white transition">
+                <i class="fa-solid fa-chart-pie w-5 text-amber-300"></i>
+                <span>ড্যাশবোর্ড</span>
+            </button>
+            <button onclick="switchModule('marketing')" id="dnav-marketing" class="dnav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-green-100 hover:bg-white/10 transition">
+                <i class="fa-solid fa-bullhorn w-5 text-amber-300"></i>
+                <span>মার্কেটিং এজেন্ট</span>
+            </button>
+            <button onclick="switchModule('crm')" id="dnav-crm" class="dnav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-green-100 hover:bg-white/10 transition">
+                <span class="flex items-center gap-3">
+                    <i class="fa-solid fa-users w-5 text-amber-300"></i>
+                    <span>লিড ও CRM</span>
+                </span>
+                <span id="sidebar-lead-badge" class="bg-brand-amber text-white text-[11px] font-extrabold px-2 py-0.5 rounded-full">০</span>
+            </button>
+            <button onclick="switchModule('chat')" id="dnav-chat" class="dnav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-green-100 hover:bg-white/10 transition">
+                <i class="fa-solid fa-headset w-5 text-amber-300"></i>
+                <span>সেলস ও সাপোর্ট এআই</span>
+            </button>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="p-4 border-t border-green-800/80 text-[11px] text-green-200/80 space-y-1">
+            <p class="font-bold text-white"><i class="fa-solid fa-egg text-amber-400 mr-1.5"></i>জননী পোল্ট্রি ও ডেইরি</p>
+            <p>স্থাপিত ১৯৯০ • রাজশাহী, বাংলাদেশ</p>
+        </div>
+    </aside>
+
+    <!-- ================= MAIN CONTENT WRAPPER ================= -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+        <!-- Top Mobile & Tablet Header -->
+        <header class="md:hidden sticky top-0 z-30 bg-brand-green text-white px-4 py-3 shadow-md flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-brand-amber flex items-center justify-center shadow">
+                    <i class="fa-solid fa-robot text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-base font-extrabold leading-tight">Protein Hub AI</h1>
+                    <p class="text-[10px] text-green-100">জননী এগস • রাজশাহী</p>
+                </div>
+            </div>
+            <button onclick="toggleAgentStatus()" id="mobile-status-btn" class="flex items-center gap-1.5 bg-white/15 px-3 py-1.5 rounded-full text-[11px] font-bold">
+                <span id="mobile-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span id="mobile-status-text">সক্রিয়</span>
+            </button>
+        </header>
+
+        <!-- Scrollable Workspace -->
+        <main class="flex-1 p-4 sm:p-6 lg:p-8 pb-24 md:pb-8 max-w-7xl w-full mx-auto">
+
+            <!-- ================= MODULE 1: DASHBOARD ================= -->
+            <section id="view-dashboard" class="module-view active space-y-6">
+                <!-- Header Row -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/80 shadow-sm">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-green bg-green-50 px-2.5 py-1 rounded-full mb-1.5">
+                            <i class="fa-solid fa-sparkles"></i> স্বয়ংক্রিয় AI বিজনেস ড্যাশবোর্ড
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900">স্বাগতম! প্রোটিন হাব AI কন্ট্রোল রুম</h2>
+                        <p class="text-xs sm:text-sm text-stone-500 mt-0.5">জননী এগস (Janani Eggs)-এর মার্কেটিং, লিড সংগ্রহ, সেলস ও কাস্টমার সাপোর্ট এক জায়গায়।</p>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <div class="text-right hidden sm:block">
+                            <p class="text-[11px] text-stone-500 font-medium">AI এজেন্ট স্ট্যাটাস</p>
+                            <p id="dash-status-label" class="text-sm font-extrabold text-brand-green">সক্রিয় (কাজ করছে)</p>
+                        </div>
+                        <button onclick="toggleAgentStatus()" id="dash-status-toggle" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-brand-green hover:bg-brand-greenDark text-white shadow transition active:scale-95 flex items-center gap-2">
+                            <i class="fa-solid fa-power-off"></i> <span id="dash-toggle-text">পজ করুন</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Stats Cards -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-green-100 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-green-100 text-brand-green flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-user-plus"></i>
+                            </div>
+                            <span class="text-[10px] font-bold text-brand-green bg-green-50 px-2 py-0.5 rounded-full">লাইভ</span>
+                        </div>
+                        <p class="text-xs text-stone-500 font-medium">আজকের মোট লিড</p>
+                        <h3 id="stat-total-leads" class="text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1">০</h3>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-100 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-brand-amber flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                            </div>
+                            <span class="text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full">কনভার্টেড</span>
+                        </div>
+                        <p class="text-xs text-stone-500 font-medium">কনভার্টেড সেলস</p>
+                        <h3 id="stat-converted-sales" class="text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1">০</h3>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-green-100 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-bangladeshi-taka-sign"></i>
+                            </div>
+                            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">আয়</span>
+                        </div>
+                        <p class="text-xs text-stone-500 font-medium">মোট রাজস্ব (আনুমানিক)</p>
+                        <h3 id="stat-total-revenue" class="text-2xl sm:text-3xl font-extrabold text-brand-green mt-1">৳০</h3>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-comments"></i>
+                            </div>
+                            <span class="text-[10px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full">২৪/৭</span>
+                        </div>
+                        <p class="text-xs text-stone-500 font-medium">অ্যাক্টিভ সাপোর্ট চ্যাট</p>
+                        <h3 id="stat-active-chats" class="text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1">০</h3>
+                    </div>
+                </div>
+
+                <!-- Quick Actions & Product Pricing Summary -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/80 shadow-sm space-y-4">
+                        <h3 class="text-base font-extrabold text-stone-900 flex items-center gap-2">
+                            <i class="fa-solid fa-bolt text-brand-amber"></i> দ্রুত অ্যাকশন (Quick Actions)
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button onclick="switchModule('marketing')" class="p-4 rounded-2xl bg-amber-50 hover:bg-amber-100/80 border border-amber-200 text-left transition group">
+                                <i class="fa-solid fa-bullhorn text-brand-amber text-xl mb-2 group-hover:scale-110 transition-transform"></i>
+                                <p class="text-sm font-bold text-stone-900">পোস্ট তৈরি করুন</p>
+                                <p class="text-[11px] text-stone-600 mt-0.5">ফেসবুক ও হোয়াটসঅ্যাপ মার্কেটিং</p>
+                            </button>
+                            <button onclick="switchModule('crm')" class="p-4 rounded-2xl bg-green-50 hover:bg-green-100/80 border border-green-200 text-left transition group">
+                                <i class="fa-solid fa-user-plus text-brand-green text-xl mb-2 group-hover:scale-110 transition-transform"></i>
+                                <p class="text-sm font-bold text-stone-900">নতুন লিড যোগ</p>
+                                <p class="text-[11px] text-stone-600 mt-0.5">CRM ও ফলো-আপ ম্যানেজ করুন</p>
+                            </button>
+                            <button onclick="switchModule('chat')" class="p-4 rounded-2xl bg-blue-50 hover:bg-blue-100/80 border border-blue-200 text-left transition group">
+                                <i class="fa-solid fa-robot text-blue-600 text-xl mb-2 group-hover:scale-110 transition-transform"></i>
+                                <p class="text-sm font-bold text-stone-900">AI চ্যাট টেস্ট</p>
+                                <p class="text-[11px] text-stone-600 mt-0.5">সেলস ও সাপোর্ট সিমুলেটর</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-gradient-to-br from-brand-green to-emerald-900 text-white rounded-3xl p-5 sm:p-6 shadow-md space-y-3">
+                        <h3 class="text-base font-extrabold flex items-center gap-2">
+                            <i class="fa-solid fa-egg text-amber-300"></i> বর্তমান প্রোডাক্ট ও অফার
+                        </h3>
+                        <div class="bg-white/10 rounded-2xl p-3.5 text-sm flex justify-between items-center">
+                            <div>
+                                <p class="font-bold">জননী লাল ডিম</p>
+                                <p class="text-[11px] text-green-200">১২ পিস ফুড-গ্রেড বক্স</p>
+                            </div>
+                            <span class="text-lg font-extrabold text-amber-300">৳১৭০</span>
+                        </div>
+                        <div class="bg-white/10 rounded-2xl p-3.5 text-sm flex justify-between items-center">
+                            <div>
+                                <p class="font-bold">জননী সাদা ডিম</p>
+                                <p class="text-[11px] text-green-200">১২ পিস ফুড-গ্রেড বক্স</p>
+                            </div>
+                            <span class="text-lg font-extrabold text-amber-300">৳১৬০</span>
+                        </div>
+                        <p class="text-xs text-green-100 pt-1">
+                            <i class="fa-solid fa-gift text-amber-300 mr-1"></i> ৩+ বক্সে <strong>৳৩০ ছাড়</strong> • ৫+ বক্সে <strong>ফ্রি ডেলিভারি</strong> (রাজশাহী)
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= MODULE 2: MARKETING AGENT ================= -->
+            <section id="view-marketing" class="module-view space-y-6">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 flex items-center gap-2">
+                        <i class="fa-solid fa-bullhorn text-brand-amber"></i> মার্কেটিং এজেন্ট (AI Content Generator)
+                    </h2>
+                    <p class="text-xs sm:text-sm text-stone-500 mt-0.5">জননী লাল ডিম ও সাদা ডিমের জন্য Facebook, WhatsApp ও Instagram-এর রেডি পোস্ট তৈরি করুন।</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Controls -->
+                    <div class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/80 shadow-sm space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-stone-700 mb-1.5">প্ল্যাটফর্ম নির্বাচন করুন</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="setMktPlatform('Facebook')" id="mkt-plat-Facebook" class="mkt-plat-btn py-2 rounded-xl text-xs font-bold bg-brand-green text-white shadow-sm">Facebook</button>
+                                <button type="button" onclick="setMktPlatform('WhatsApp')" id="mkt-plat-WhatsApp" class="mkt-plat-btn py-2 rounded-xl text-xs font-bold bg-stone-100 text-stone-700">WhatsApp</button>
+                                <button type="button" onclick="setMktPlatform('Instagram')" id="mkt-plat-Instagram" class="mkt-plat-btn py-2 rounded-xl text-xs font-bold bg-stone-100 text-stone-700">Instagram</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-stone-700 mb-1.5">পোস্টের টোন (Tone)</label>
+                            <select id="mkt-tone" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm bg-white focus:outline-none focus:border-brand-green">
+                                <option value="trust">বিশ্বাস ও নিরাপত্তা (এন্টিবায়োটিক মুক্ত)</option>
+                                <option value="offer">অফার / ডিসকাউন্ট (৳৩০ ছাড় ও ফ্রি ডেলিভারি)</option>
+                                <option value="health">স্বাস্থ্য সচেতনতা (শিশু ও পরিবারের পুষ্টি)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-stone-700 mb-1.5">পণ্য ফোকাস</label>
+                            <select id="mkt-product" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm bg-white focus:outline-none focus:border-brand-green">
+                                <option value="both">লাল ডিম (৳১৭০) ও সাদা ডিম (৳১৬০)</option>
+                                <option value="red">জননী লাল ডিম (৳১৭০ / ১২ পিস)</option>
+                                <option value="white">জননী সাদা ডিম (৳১৬০ / ১২ পিস)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-stone-700 mb-1.5">কাস্টম টপিক / নির্দেশনা (ঐচ্ছিক - Gemini AI)</label>
+                            <textarea id="mkt-custom-topic" rows="2" placeholder="যেমন: শীতের সকালের নাস্তায় নিরাপদ ডিমের গুরুত্ব..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-brand-green"></textarea>
+                        </div>
+
+                        <button id="mkt-generate-btn" onclick="generateMarketingPost()" class="w-full bg-brand-amber hover:bg-amber-600 active:scale-[0.98] text-white font-extrabold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> মার্কেটিং পোস্ট তৈরি করুন
+                        </button>
+                    </div>
+
+                    <!-- Output & Saved Campaigns -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/80 shadow-sm space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-sm font-extrabold text-stone-900">জেনারেট করা পোস্ট</h3>
+                                <div class="flex gap-2">
+                                    <button onclick="copyMarketingOutput()" class="text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-800 px-3 py-1.5 rounded-lg transition">
+                                        <i class="fa-regular fa-copy mr-1"></i> কপি করুন
+                                    </button>
+                                    <button onclick="saveCampaign()" class="text-xs font-bold bg-green-100 hover:bg-green-200 text-brand-green px-3 py-1.5 rounded-lg transition">
+                                        <i class="fa-regular fa-bookmark mr-1"></i> সেভ করুন
+                                    </button>
+                                </div>
+                            </div>
+                            <textarea id="mkt-output" rows="10" class="w-full p-4 rounded-2xl bg-brand-cream border border-stone-200 text-sm leading-relaxed text-stone-800 focus:outline-none focus:border-brand-green" placeholder="বাম পাশ থেকে অপশন নির্বাচন করে 'মার্কেটিং পোস্ট তৈরি করুন' বাটনে ক্লিক করুন..."></textarea>
+                        </div>
+
+                        <!-- Saved Campaigns -->
+                        <div class="bg-white rounded-3xl p-5 border border-stone-200/80 shadow-sm space-y-3">
+                            <h3 class="text-sm font-extrabold text-stone-900">সংরক্ষিত ক্যাম্পেইন (<span id="saved-campaign-count">০</span>)</h3>
+                            <div id="saved-campaigns-list" class="space-y-2.5 max-h-60 overflow-y-auto custom-scroll"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= MODULE 3: LEAD COLLECTOR & CRM ================= -->
+            <section id="view-crm" class="module-view space-y-6">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 flex items-center gap-2">
+                        <i class="fa-solid fa-users text-brand-green"></i> লিড কালেক্টর ও CRM
+                    </h2>
+                    <p class="text-xs sm:text-sm text-stone-500 mt-0.5">আগত ক্রেতাদের তথ্য সংরক্ষণ করুন, স্ট্যাটাস আপডেট করুন ও এক ক্লিকে হোয়াটসঅ্যাপে ফলো-আপ করুন।</p>
+                </div>
+
+                <!-- Add Lead Form -->
+                <form id="add-lead-form" class="bg-white rounded-3xl p-5 border border-stone-200/80 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+                    <div class="lg:col-span-1">
+                        <label class="block text-xs font-bold text-stone-600 mb-1">নাম *</label>
+                        <input id="lead-name" type="text" required placeholder="রফিকুল ইসলাম" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-brand-green">
+                    </div>
+                    <div class="lg:col-span-1">
+                        <label class="block text-xs font-bold text-stone-600 mb-1">মোবাইল *</label>
+                        <input id="lead-phone" type="tel" required placeholder="017XXXXXXXX" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-brand-green">
+                    </div>
+                    <div class="lg:col-span-1">
+                        <label class="block text-xs font-bold text-stone-600 mb-1">এলাকা (রাজশাহী) *</label>
+                        <input id="lead-area" type="text" required placeholder="উপশহর / সাহেব বাজার" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-brand-green">
+                    </div>
+                    <div class="lg:col-span-1">
+                        <label class="block text-xs font-bold text-stone-600 mb-1">আগ্রহ</label>
+                        <select id="lead-interest" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm bg-white focus:outline-none focus:border-brand-green">
+                            <option value="লাল ডিম">লাল ডিম</option>
+                            <option value="সাদা ডিম">সাদা ডিম</option>
+                            <option value="ওমেগা-৩ ডিম প্রি-অর্ডার">ওমেগা-৩ ডিম প্রি-অর্ডার</option>
+                        </select>
+                    </div>
+                    <div class="lg:col-span-1">
+                        <label class="block text-xs font-bold text-stone-600 mb-1">সোর্স</label>
+                        <select id="lead-source" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm bg-white focus:outline-none focus:border-brand-green">
+                            <option value="Facebook">Facebook</option>
+                            <option value="WhatsApp">WhatsApp</option>
+                            <option value="Website">Website</option>
+                            <option value="AI Chat">AI Chat</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="lg:col-span-1 w-full bg-brand-green hover:bg-brand-greenDark text-white font-bold py-2.5 rounded-xl text-sm shadow transition active:scale-95">
+                        <i class="fa-solid fa-plus mr-1"></i> লিড যোগ করুন
+                    </button>
+                </form>
+
+                <!-- Search & Status Filter -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                        <button onclick="setLeadFilter('all')" id="lf-all" class="lf-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-green text-white">সব</button>
+                        <button onclick="setLeadFilter('নতুন লিড')" id="lf-নতুন লিড" class="lf-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-stone-200 text-stone-600">নতুন লিড</button>
+                        <button onclick="setLeadFilter('যোগাযোগ করা হয়েছে')" id="lf-যোগাযোগ করা হয়েছে" class="lf-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-stone-200 text-stone-600">যোগাযোগ করা হয়েছে</button>
+                        <button onclick="setLeadFilter('অর্ডার কনফার্মড')" id="lf-অর্ডার কনফার্মড" class="lf-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-stone-200 text-stone-600">অর্ডার কনফার্মড</button>
+                        <button onclick="setLeadFilter('ফলো-আপ')" id="lf-ফলো-আপ" class="lf-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-stone-200 text-stone-600">ফলো-আপ</button>
+                    </div>
+                    <input id="lead-search" oninput="renderCRM()" type="text" placeholder="নাম বা মোবাইল খুঁজুন..." class="px-3.5 py-2 rounded-xl border border-stone-200 bg-white text-xs sm:text-sm w-full sm:w-64 focus:outline-none focus:border-brand-green">
+                </div>
+
+                <!-- Leads Container (Responsive Table on Desktop, Cards on Mobile) -->
+                <div id="crm-list-container" class="bg-white rounded-3xl border border-stone-200/80 shadow-sm overflow-hidden"></div>
+            </section>
+
+            <!-- ================= MODULE 4: SALES & SUPPORT AI CHAT ================= -->
+            <section id="view-chat" class="module-view">
+                <div class="bg-white rounded-3xl border border-stone-200/80 shadow-md overflow-hidden flex flex-col h-[calc(100dvh-160px)] md:h-[calc(100vh-110px)]">
+                    <!-- Chat Header -->
+                    <div class="bg-brand-green text-white px-5 py-3.5 flex items-center justify-between shrink-0">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center border border-white/25">
+                                <i class="fa-solid fa-robot text-amber-300 text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm sm:text-base font-extrabold leading-tight">জননী AI সেলস ও সাপোর্ট এজেন্ট</h3>
+                                <p class="text-[11px] text-green-100 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> অনলাইন • তাৎক্ষণিক উত্তর ও অর্ডার গ্রহণ
+                                </p>
+                            </div>
+                        </div>
+                        <button onclick="resetChat()" class="text-xs font-bold bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg transition">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> নতুন চ্যাট
+                        </button>
+                    </div>
+
+                    <!-- Messages Area -->
+                    <div id="chat-messages" class="flex-1 overflow-y-auto custom-scroll p-4 sm:p-5 space-y-4 bg-brand-cream"></div>
+
+                    <!-- Quick Reply Chips -->
+                    <div class="px-4 py-2.5 bg-white border-t border-stone-100 flex gap-2 overflow-x-auto no-scrollbar shrink-0">
+                        <button onclick="sendQuickPrompt('লাল ডিমের দাম কত?')" class="shrink-0 text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 px-3 py-1.5 rounded-full transition">লাল ডিমের দাম কত?</button>
+                        <button onclick="sendQuickPrompt('৩ বক্স নিলে ছাড় কত?')" class="shrink-0 text-xs font-semibold bg-green-50 hover:bg-green-100 text-brand-green border border-green-200 px-3 py-1.5 rounded-full transition">৩ বক্স নিলে ছাড় কত?</button>
+                        <button onclick="sendQuickPrompt('ডেলিভারি চার্জ কত?')" class="shrink-0 text-xs font-semibold bg-stone-50 hover:bg-stone-100 text-stone-700 border border-stone-200 px-3 py-1.5 rounded-full transition">ডেলিভারি চার্জ কত?</button>
+                        <button onclick="sendQuickPrompt('আপনাদের ডিম কি আসলেই এন্টিবায়োটিক মুক্ত?')" class="shrink-0 text-xs font-semibold bg-green-50 hover:bg-green-100 text-brand-green border border-green-200 px-3 py-1.5 rounded-full transition">আসলেই এন্টিবায়োটিক মুক্ত?</button>
+                        <button onclick="sendQuickPrompt('আমি ৩ বক্স লাল ডিম অর্ডার করতে চাই')" class="shrink-0 text-xs font-semibold bg-brand-amber text-white px-3 py-1.5 rounded-full shadow-sm transition">৩ বক্স অর্ডার করতে চাই</button>
+                    </div>
+
+                    <!-- Input Form -->
+                    <form id="chat-form" class="p-3 sm:p-4 bg-white border-t border-stone-200 flex items-center gap-2 shrink-0">
+                        <input id="chat-input" type="text" placeholder="আপনার প্রশ্ন লিখুন বা অর্ডার করতে লিখুন..." class="flex-1 px-4 py-2.5 rounded-xl bg-stone-100 text-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-green/30 focus:border-brand-green border border-transparent">
+                        <button type="submit" id="chat-send-btn" class="bg-brand-green hover:bg-brand-greenDark active:scale-95 text-white w-11 h-11 rounded-xl flex items-center justify-center shadow transition shrink-0">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ================= MOBILE BOTTOM NAVIGATION ================= -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-stone-200 px-2 py-2 flex items-center justify-around z-40 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+        <button onclick="switchModule('dashboard')" id="mnav-dashboard" class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-brand-green font-bold">
+            <i class="fa-solid fa-chart-pie text-base"></i>
+            <span class="text-[10px]">ড্যাশবোর্ড</span>
+        </button>
+        <button onclick="switchModule('marketing')" id="mnav-marketing" class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-stone-400 font-medium">
+            <i class="fa-solid fa-bullhorn text-base"></i>
+            <span class="text-[10px]">মার্কেটিং</span>
+        </button>
+        <button onclick="switchModule('crm')" id="mnav-crm" class="mnav-btn relative flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-stone-400 font-medium">
+            <i class="fa-solid fa-users text-base"></i>
+            <span class="text-[10px]">লিড CRM</span>
+            <span id="mobile-lead-badge" class="hidden absolute -top-0.5 right-1 min-w-[16px] h-4 px-1 rounded-full bg-brand-amber text-white text-[9px] font-bold flex items-center justify-center">০</span>
+        </button>
+        <button onclick="switchModule('chat')" id="mnav-chat" class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-stone-400 font-medium">
+            <i class="fa-solid fa-headset text-base"></i>
+            <span class="text-[10px]">AI চ্যাট</span>
+        </button>
+    </nav>
+
+    <!-- Toast Container -->
+    <div id="toast-box" class="fixed bottom-20 md:bottom-6 right-4 left-4 md:left-auto z-50 flex flex-col items-center md:items-end gap-2 pointer-events-none"></div>
+
+    <!-- ================= APPLICATION LOGIC ================= -->
+    <script>
+        const apiKey = ""; // Leave empty string for runtime injection
+        const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+        // Helper: Bengali digits
+        function toBn(num) {
+            const digits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+            return String(num).replace(/\d/g, d => digits[d]);
+        }
+
+        // State Persistence
+        let agentActive = JSON.parse(localStorage.getItem('ph_ai_active') ?? 'true');
+        let selectedMktPlatform = 'Facebook';
+        let leadFilter = 'all';
+
+        const defaultLeads = [
+            { id: 'LD-101', name: 'মো: রফিকুল ইসলাম', phone: '01711223344', area: 'উপশহর সেক্টর ২', interest: 'লাল ডিম', source: 'Facebook', status: 'নতুন লিড', revenue: 0, date: 'আজ, ৯:১৫ AM' },
+            { id: 'LD-102', name: 'তাসনিম জাহান', phone: '01812334455', area: 'সাহেব বাজার', interest: 'সাদা ডিম', source: 'WhatsApp', status: 'অর্ডার কনফার্মড', revenue: 450, date: 'আজ, ৮:৪০ AM' },
+            { id: 'LD-103', name: 'কামরুল হাসান', phone: '01913445566', area: 'কাজলা', interest: 'ওমেগা-৩ ডিম প্রি-অর্ডার', source: 'Website', status: 'ফলো-আপ', revenue: 0, date: 'গতকাল' }
+        ];
+
+        let leads = JSON.parse(localStorage.getItem('ph_ai_leads') || 'null') || defaultLeads;
+        let savedCampaigns = JSON.parse(localStorage.getItem('ph_ai_campaigns') || '[]');
+        let chatHistory = [];
+        let activeChatsCount = parseInt(localStorage.getItem('ph_ai_chat_count') || '4', 10);
+
+        function saveAll() {
+            localStorage.setItem('ph_ai_active', JSON.stringify(agentActive));
+            localStorage.setItem('ph_ai_leads', JSON.stringify(leads));
+            localStorage.setItem('ph_ai_campaigns', JSON.stringify(savedCampaigns));
+            localStorage.setItem('ph_ai_chat_count', String(activeChatsCount));
+        }
+
+        // Gemini API Call with Exponential Backoff
+        async function callGemini(userPrompt, systemInstruction) {
+            const delays = [1000, 2000, 4000];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const response = await fetch(GEMINI_API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: userPrompt }] }],
+                            systemInstruction: { parts: [{ text: systemInstruction }] }
+                        })
+                    });
+                    if (!response.ok) throw new Error('API error');
+                    const data = await response.json();
+                    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (text) return text.trim();
+                    throw new Error('Empty response');
+                } catch (err) {
+                    if (attempt < delays.length) {
+                        await new Promise(r => setTimeout(r, delays[attempt]));
+                    } else {
+                        return null; // trigger smart fallback
+                    }
+                }
+            }
+            return null;
+        }
+
+        // Toast Notification
+        function showToast(msg, type = 'success') {
+            const box = document.getElementById('toast-box');
+            const el = document.createElement('div');
+            const bg = type === 'success' ? 'bg-brand-green' : (type === 'warn' ? 'bg-brand-amber' : 'bg-stone-900');
+            el.className = `${bg} text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-xl transition-all duration-300 opacity-0 translate-y-2`;
+            el.textContent = msg;
+            box.appendChild(el);
+            requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+            setTimeout(() => {
+                el.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => el.remove(), 300);
+            }, 2600);
+        }
+
+        // Navigation Switcher
+        function switchModule(mod) {
+            document.querySelectorAll('.module-view').forEach(v => v.classList.remove('active'));
+            document.getElementById(`view-${mod}`).classList.add('active');
+
+            // Desktop nav
+            document.querySelectorAll('.dnav-btn').forEach(b => {
+                b.className = 'dnav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-green-100 hover:bg-white/10 transition';
+            });
+            const dActive = document.getElementById(`dnav-${mod}`);
+            if (dActive) {
+                dActive.className = 'dnav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold bg-white/15 text-white transition';
+            }
+
+            // Mobile nav
+            document.querySelectorAll('.mnav-btn').forEach(b => {
+                b.classList.remove('text-brand-green', 'font-bold');
+                b.classList.add('text-stone-400', 'font-medium');
+            });
+            const mActive = document.getElementById(`mnav-${mod}`);
+            if (mActive) {
+                mActive.classList.remove('text-stone-400', 'font-medium');
+                mActive.classList.add('text-brand-green', 'font-bold');
+            }
+
+            if (mod === 'dashboard') updateStats();
+            if (mod === 'crm') renderCRM();
+            if (mod === 'marketing') renderCampaigns();
+        }
+
+        // Agent Status Toggle
+        function toggleAgentStatus() {
+            agentActive = !agentActive;
+            saveAll();
+            updateStatusUI();
+            showToast(agentActive ? 'AI এজেন্ট এখন সক্রিয়!' : 'AI এজেন্ট পজ করা হয়েছে।', agentActive ? 'success' : 'warn');
+        }
+
+        function updateStatusUI() {
+            const dotClass = agentActive ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400';
+            document.getElementById('sidebar-status-dot').className = `w-2.5 h-2.5 rounded-full ${dotClass}`;
+            document.getElementById('sidebar-status-text').textContent = `AI এজেন্ট: ${agentActive ? 'সক্রিয়' : 'পজ'}`;
+            document.getElementById('mobile-status-dot').className = `w-2 h-2 rounded-full ${dotClass}`;
+            document.getElementById('mobile-status-text').textContent = agentActive ? 'সক্রিয়' : 'পজ';
+
+            const dashLabel = document.getElementById('dash-status-label');
+            dashLabel.textContent = agentActive ? 'সক্রিয় (কাজ করছে)' : 'পজ (বিরতিতে)';
+            dashLabel.className = `text-sm font-extrabold ${agentActive ? 'text-brand-green' : 'text-brand-amber'}`;
+            document.getElementById('dash-toggle-text').textContent = agentActive ? 'পজ করুন' : 'সক্রিয় করুন';
+        }
+
+        // Dashboard Stats Update
+        function updateStats() {
+            const totalLeads = leads.length;
+            const converted = leads.filter(l => l.status === 'অর্ডার কনফার্মড').length;
+            const revenue = leads.reduce((sum, l) => sum + (Number(l.revenue) || (l.status === 'অর্ডার কনফার্মড' ? 480 : 0)), 0);
+
+            document.getElementById('stat-total-leads').textContent = toBn(totalLeads);
+            document.getElementById('stat-converted-sales').textContent = toBn(converted);
+            document.getElementById('stat-total-revenue').textContent = `৳${toBn(revenue)}`;
+            document.getElementById('stat-active-chats').textContent = toBn(activeChatsCount);
+
+            document.getElementById('sidebar-lead-badge').textContent = toBn(totalLeads);
+            const mBadge = document.getElementById('mobile-lead-badge');
+            if (totalLeads > 0) {
+                mBadge.classList.remove('hidden');
+                mBadge.textContent = toBn(totalLeads);
+            }
+        }
+
+        // ================= MARKETING AGENT =================
+        function setMktPlatform(plat) {
+            selectedMktPlatform = plat;
+            document.querySelectorAll('.mkt-plat-btn').forEach(b => {
+                b.className = 'mkt-plat-btn py-2 rounded-xl text-xs font-bold bg-stone-100 text-stone-700';
+            });
+            document.getElementById(`mkt-plat-${plat}`).className = 'mkt-plat-btn py-2 rounded-xl text-xs font-bold bg-brand-green text-white shadow-sm';
+        }
+
+        function getFallbackMarketingPost(platform, tone, prod) {
+            const prodText = prod === 'red'
+                ? 'জননী লাল ডিম (৳১৭০ / ১২ পিস বক্স)'
+                : prod === 'white'
+                    ? 'জননী সাদা ডিম (৳১৬০ / ১২ পিস বক্স)'
+                    : 'জননী লাল ডিম (৳১৭০ / ১২ পিস) ও সাদা ডিম (৳১৬০ / ১২ পিস)';
+
+            if (tone === 'offer') {
+                return `🔥 ধামাকা অফার রাজশাহীবাসীর জন্য! (${platform})\n\nএখন ১০০% এন্টিবায়োটিক মুক্ত ${prodText} পাচ্ছেন সরাসরি খামার থেকে আপনার ঘরে!\n\n🎁 বিশেষ ছাড়:\n✅ ৩ বক্স বা তার বেশি অর্ডারে ৳৩০ সরাসরি ছাড়!\n✅ ৫ বক্স অর্ডারে ডেলিভারি চার্জ সম্পূর্ণ ফ্রি!\n✅ ১২ পিসের সুরক্ষিত ফুড-গ্রেড প্লাস্টিক বক্স।\n\nঅর্ডার করতে ইনবক্স করুন অথবা হোয়াটসঅ্যাপে মেসেজ দিন এখনই!\n#ProteinHub #JananiEggs #Rajshahi #নিরাপদডিম`;
+            }
+            if (tone === 'health') {
+                return `🥚 আপনার সন্তানের ও পরিবারের প্রতিদিনের পুষ্টি হোক ১০০% নিরাপদ!\n\nবাজারের সাধারণ ডিমে থাকতে পারে ক্ষতিকর এন্টিবায়োটিকের অবশিষ্টাংশ। তাই বেছে নিন জননী পোল্ট্রি ও ডেইরি (স্থাপিত ১৯৯০)-এর ${prodText}।\n\n✨ কেন জননী এগস?\n• এন্টিবায়োটিক গ্রোথ প্রমোটার (AGP) মুক্ত প্রাকৃতিক ফিড\n• গাঢ় কুসুম ও সতেজ স্বাদ\n• রাজশাহী শহর জুড়ে দ্রুত হোম ডেলিভারি\n\nআজই অর্ডার করুন — ৩ বক্সে ৳৩০ ছাড় ও ৫ বক্সে ফ্রি ডেলিভারি!\n#HealthyFamily #JananiEggs #ProteinHub`;
+            }
+            return `🌿 বিশ্বাস ও নিরাপত্তার প্রতীক — জননী এগস (Janani Eggs)\n\n১৯৯০ সাল থেকে রাজশাহীর বিশ্বস্ত প্রতিষ্ঠান 'জননী পোল্ট্রি ও ডেইরি' এখন আপনার দোরগোড়ায় 'প্রোটিন হাব (Protein Hub)'-এর মাধ্যমে!\n\n📦 আমাদের পণ্য:\n• ${prodText}\n• ১০০% এন্টিবায়োটিক মুক্ত ও স্বাস্থ্যসম্মত প্যাকিং\n• ক্যাশ অন ডেলিভারি (হাতে পেয়ে মূল্য পরিশোধ)\n\n🎁 ৩+ বক্সে ৳৩০ ছাড় | ৫+ বক্সে ফ্রি ডেলিভারি!\nঅর্ডার করতে কমেন্ট বা ইনবক্স করুন।\n#ProteinHub #JananiEggs #RajshahiSafeFood`;
+        }
+
+        async function generateMarketingPost() {
+            const btn = document.getElementById('mkt-generate-btn');
+            const tone = document.getElementById('mkt-tone').value;
+            const prod = document.getElementById('mkt-product').value;
+            const custom = document.getElementById('mkt-custom-topic').value.trim();
+            const output = document.getElementById('mkt-output');
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> তৈরি হচ্ছে...`;
+
+            const sysPrompt = "You are a professional Bengali digital marketer for 'প্রোটিন হাব (Protein Hub) | জননী এগস (Janani Eggs)' in Rajshahi, Bangladesh (founded 1990). Always write natural, persuasive, emoji-friendly Bengali social media posts highlighting 100% antibiotic-free eggs, 12-piece plastic box packaging, লাল ডিম ৳১৭০, সাদা ডিম ৳১৬০, ৳৩০ discount on 3+ boxes, free delivery on 5+ boxes, and Rajshahi home delivery.";
+            const userPrompt = `Platform: ${selectedMktPlatform}. Tone: ${tone}. Product focus: ${prod}. ${custom ? 'Custom topic: ' + custom : ''} Write one ready-to-post Bengali marketing caption with hashtags.`;
+
+            const aiText = await callGemini(userPrompt, sysPrompt);
+            output.value = aiText || getFallbackMarketingPost(selectedMktPlatform, tone, prod);
+
+            btn.disabled = false;
+            btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> মার্কেটিং পোস্ট তৈরি করুন`;
+            showToast(aiText ? 'Gemini AI পোস্ট তৈরি করেছে!' : 'রেডি মার্কেটিং পোস্ট তৈরি হয়েছে!');
+        }
+
+        function copyMarketingOutput() {
+            const output = document.getElementById('mkt-output');
+            if (!output.value.trim()) {
+                showToast('কপি করার জন্য আগে একটি পোস্ট তৈরি করুন।', 'warn');
+                return;
+            }
+            output.select();
+            output.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            showToast('পোস্ট ক্লিপবোর্ডে কপি করা হয়েছে!');
+        }
+
+        function saveCampaign() {
+            const text = document.getElementById('mkt-output').value.trim();
+            if (!text) return;
+            savedCampaigns.unshift({
+                id: Date.now(),
+                platform: selectedMktPlatform,
+                date: new Date().toLocaleDateString('bn-BD'),
+                text
+            });
+            saveAll();
+            renderCampaigns();
+            showToast('ক্যাম্পেইন সেভ করা হয়েছে!');
+        }
+
+        function renderCampaigns() {
+            document.getElementById('saved-campaign-count').textContent = toBn(savedCampaigns.length);
+            const list = document.getElementById('saved-campaigns-list');
+            if (savedCampaigns.length === 0) {
+                list.innerHTML = `<p class="text-xs text-stone-400 text-center py-4">এখনো কোনো ক্যাম্পেইন সেভ করা হয়নি।</p>`;
+                return;
+            }
+            list.innerHTML = savedCampaigns.map(c => `
+                <div class="p-3 rounded-2xl bg-stone-50 border border-stone-200 text-xs space-y-1.5">
+                    <div class="flex items-center justify-between font-bold text-brand-green">
+                        <span>${c.platform} • ${c.date}</span>
+                        <button onclick="deleteCampaign(${c.id})" class="text-stone-400 hover:text-red-500"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                    <p class="text-stone-700 whitespace-pre-line line-clamp-3">${c.text}</p>
+                </div>
+            `).join('');
+        }
+
+        function deleteCampaign(id) {
+            savedCampaigns = savedCampaigns.filter(c => c.id !== id);
+            saveAll();
+            renderCampaigns();
+        }
+
+        // ================= LEAD COLLECTOR & CRM =================
+        document.getElementById('add-lead-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newLead = {
+                id: 'LD-' + Math.floor(100 + Math.random() * 900),
+                name: document.getElementById('lead-name').value.trim(),
+                phone: document.getElementById('lead-phone').value.trim(),
+                area: document.getElementById('lead-area').value.trim(),
+                interest: document.getElementById('lead-interest').value,
+                source: document.getElementById('lead-source').value,
+                status: 'নতুন লিড',
+                revenue: 0,
+                date: 'এইমাত্র'
+            };
+            leads.unshift(newLead);
+            saveAll();
+            this.reset();
+            renderCRM();
+            updateStats();
+            showToast(`${newLead.name} CRM-এ যোগ হয়েছেন!`);
+        });
+
+        function setLeadFilter(f) {
+            leadFilter = f;
+            document.querySelectorAll('.lf-btn').forEach(b => {
+                b.className = 'lf-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-stone-200 text-stone-600';
+            });
+            const active = document.getElementById(`lf-${f}`);
+            if (active) active.className = 'lf-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-green text-white';
+            renderCRM();
+        }
+
+        function updateLeadStatus(id, newStatus) {
+            const lead = leads.find(l => l.id === id);
+            if (!lead) return;
+            lead.status = newStatus;
+            if (newStatus === 'অর্ডার কনফার্মড' && !lead.revenue) {
+                lead.revenue = lead.interest === 'সাদা ডিম' ? 450 : 480;
+            }
+            saveAll();
+            updateStats();
+            renderCRM();
+            showToast(`স্ট্যাটাস আপডেট: ${newStatus}`);
+        }
+
+        function deleteLead(id) {
+            leads = leads.filter(l => l.id !== id);
+            saveAll();
+            updateStats();
+            renderCRM();
+        }
+
+        function renderCRM() {
+            const q = (document.getElementById('lead-search').value || '').trim().toLowerCase();
+            const filtered = leads.filter(l =>
+                (leadFilter === 'all' || l.status === leadFilter) &&
+                (l.name.toLowerCase().includes(q) || l.phone.includes(q) || l.area.toLowerCase().includes(q))
+            );
+
+            const box = document.getElementById('crm-list-container');
+            if (filtered.length === 0) {
+                box.innerHTML = `<div class="p-10 text-center text-sm text-stone-500">কোনো লিড পাওয়া যায়নি।</div>`;
+                return;
+            }
+
+            const statuses = ['নতুন লিড', 'যোগাযোগ করা হয়েছে', 'অর্ডার কনফার্মড', 'ফলো-আপ'];
+            box.innerHTML = `
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-stone-50 text-stone-600 font-bold border-b border-stone-200">
+                            <tr>
+                                <th class="px-4 py-3">গ্রাহক ও মোবাইল</th>
+                                <th class="px-4 py-3">এলাকা</th>
+                                <th class="px-4 py-3">আগ্রহ ও সোর্স</th>
+                                <th class="px-4 py-3">স্ট্যাটাস পাইপলাইন</th>
+                                <th class="px-4 py-3 text-right">অ্যাকশন</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-100">
+                            ${filtered.map(l => {
+                                const waMsg = encodeURIComponent(`আসসালামু আলাইকুম ${l.name}!\nপ্রোটিন হাব (জননী এগস) থেকে বলছি। আপনি আমাদের "${l.interest}" সম্পর্কে জানতে চেয়েছিলেন। আজকে ৩+ বক্স নিলে ৳৩০ ছাড় ও ৫+ বক্সে ফ্রি ডেলিভারি পাচ্ছেন!`);
+                                const cleanPhone = l.phone.replace(/\D/g, '').replace(/^0/, '880');
+                                return `
+                                    <tr class="hover:bg-stone-50/70 transition">
+                                        <td class="px-4 py-3">
+                                            <p class="font-bold text-stone-900">${l.name}</p>
+                                            <p class="text-xs text-stone-500">${l.phone} • <span class="text-[10px]">${l.date}</span></p>
+                                        </td>
+                                        <td class="px-4 py-3 text-stone-700">${l.area}</td>
+                                        <td class="px-4 py-3">
+                                            <p class="font-semibold text-stone-800">${l.interest}</p>
+                                            <span class="text-[10px] font-bold bg-stone-100 text-stone-600 px-2 py-0.5 rounded-full">${l.source}</span>
+                                        </td>
+                                        <td class="px-4 py-3">
+                                            <select onchange="updateLeadStatus('${l.id}', this.value)" class="text-xs font-bold px-2.5 py-1.5 rounded-lg border border-stone-200 bg-white focus:outline-none focus:border-brand-green">
+                                                ${statuses.map(s => `<option value="${s}" ${l.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                                            </select>
+                                        </td>
+                                        <td class="px-4 py-3 text-right whitespace-nowrap space-x-1.5">
+                                            <a href="https://wa.me/${cleanPhone}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 bg-[#25D366] text-white text-xs font-bold px-2.5 py-1.5 rounded-lg shadow-sm hover:opacity-90">
+                                                <i class="fa-brands fa-whatsapp"></i> ফলো-আপ
+                                            </a>
+                                            <button onclick="deleteLead('${l.id}')" class="text-stone-400 hover:text-red-500 p-1.5" title="মুছুন">
+                                                <i class="fa-solid fa-trash-can"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        // ================= SALES & SUPPORT AI CHAT =================
+        const AI_SYSTEM_PROMPT = `You are the polite, helpful Bengali Sales & Customer Support AI Executive for "প্রোটিন হাব (Protein Hub) | জননী এগস (Janani Eggs)" in Rajshahi, Bangladesh.
+Key facts:
+- Farm origin: জননী পোল্ট্রি ও ডেইরি, প্রতিষ্ঠিত ১৯৯০, রাজশাহী।
+- Feed: ১০০% এন্টিবায়োটিক মুক্ত প্রাকৃতিক ফিড (AGP free)।
+- Packaging: ১২ পিসের হাইজিনিক ফুড-গ্রেড প্লাস্টিক বক্স, প্রতিটি ডিমে মানের স্ট্যাম্প থাকে।
+- Prices: জননী লাল ডিম ৳১৭০ / বক্স (১২ পিস), জননী সাদা ডিম ৳১৬০ / বক্স (১২ পিস)।
+- Discounts: ৩ বক্স বা তার বেশি অর্ডারে ৳৩০ ছাড়। ৫ বক্স বা তার বেশি অর্ডারে রাজশাহী শহর জুড়ে ফ্রি ডেলিভারি (সাধারণত ডেলিভারি চার্জ ৳৪০)।
+- Upcoming: ওমেগা-৩ ডিম, জননী মিল্ক, জননী ফিশ, জননী মিট।
+- Always calculate exact prices when asked to buy, and politely ask for Name, Mobile Number, and Rajshahi Address to confirm the Cash on Delivery order.`;
+
+        function appendChatBubble(sender, text) {
+            const box = document.getElementById('chat-messages');
+            const isBot = sender === 'bot';
+            const wrap = document.createElement('div');
+            wrap.className = `flex ${isBot ? 'justify-start' : 'justify-end'}`;
+            wrap.innerHTML = `
+                <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl px-4 py-3 text-xs sm:text-sm leading-relaxed shadow-sm whitespace-pre-line ${isBot ? 'bg-white border border-stone-200 text-stone-800 rounded-tl-sm' : 'bg-brand-green text-white rounded-tr-sm'}">
+                    ${text}
+                </div>
+            `;
+            box.appendChild(wrap);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const box = document.getElementById('chat-messages');
+            const el = document.createElement('div');
+            el.id = 'typing-indicator';
+            el.className = 'flex justify-start';
+            el.innerHTML = `
+                <div class="bg-white border border-stone-200 rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-1.5 shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-brand-green typing-dot"></span>
+                    <span class="w-2 h-2 rounded-full bg-brand-green typing-dot"></span>
+                    <span class="w-2 h-2 rounded-full bg-brand-green typing-dot"></span>
+                </div>
+            `;
+            box.appendChild(el);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const el = document.getElementById('typing-indicator');
+            if (el) el.remove();
+        }
+
+        function getSmartFallbackReply(msg) {
+            const m = msg.toLowerCase();
+            // Auto-detect phone number to save order into CRM
+            const phoneMatch = msg.match(/(01[3-9]\d{8})/);
+            if (phoneMatch) {
+                const phone = phoneMatch[1];
+                const newLead = {
+                    id: 'LD-' + Math.floor(100 + Math.random() * 900),
+                    name: 'AI চ্যাট ক্রেতা',
+                    phone,
+                    area: 'রাজশাহী',
+                    interest: m.includes('সাদা') ? 'সাদা ডিম' : 'লাল ডিম',
+                    source: 'AI Chat',
+                    status: 'অর্ডার কনফার্মড',
+                    revenue: 480,
+                    date: 'এইমাত্র'
+                };
+                leads.unshift(newLead);
+                saveAll();
+                updateStats();
+                return `ধন্যবাদ! আপনার মোবাইল নাম্বার (${phone}) ও অর্ডারের তথ্য আমাদের CRM-এ সফলভাবে সংরক্ষিত হয়েছে।\nআমাদের ডেলিভারি প্রতিনিধি শীঘ্রই কল করে অর্ডারটি নিশ্চিত করবেন।`;
+            }
+
+            if (m.includes('অর্ডার') || m.includes('কিনতে') || m.includes('নিব') || m.includes('৩ বক্স') || m.includes('3 box')) {
+                const isWhite = m.includes('সাদা');
+                const price = isWhite ? 160 : 170;
+                const qty = (m.includes('৫') || m.includes('5')) ? 5 : 3;
+                const subtotal = qty * price;
+                const discount = qty >= 3 ? 30 : 0;
+                const delivery = qty >= 5 ? 0 : 40;
+                const total = subtotal - discount + delivery;
+                return `অবশ্যই! ${toBn(qty)} বক্স ${isWhite ? 'জননী সাদা' : 'জননী লাল'} ডিমের হিসাব:\n• সাবটোটাল: ৳${toBn(subtotal)}\n• ছাড়: -৳${toBn(discount)}\n• ডেলিভারি চার্জ: ${delivery === 0 ? 'ফ্রি' : '৳' + toBn(delivery)}\n• সর্বমোট বিল: ৳${toBn(total)}\n\nঅর্ডারটি কনফার্ম করতে অনুগ্রহ করে আপনার **নাম, মোবাইল নাম্বার এবং রাজশাহীর ঠিকানা** লিখে পাঠান।`;
+            }
+            if (m.includes('দাম') || m.includes('প্রাইস') || m.includes('কত')) {
+                return `আমাদের বর্তমান মূল্য (১২ পিসের হাইজিনিক প্লাস্টিক বক্স):\n🥚 জননী লাল ডিম: ৳১৭০ / বক্স\n🥚 জননী সাদা ডিম: ৳১৬০ / বক্স\n\n🎁 ৩+ বক্সে ৳৩০ ছাড় ও ৫+ বক্সে ফ্রি ডেলিভারি!`;
+            }
+            if (m.includes('ছাড়') || m.includes('ডিসকাউন্ট') || m.includes('অফার')) {
+                return `আমাদের বিশেষ অফার:\n✅ ৩ বক্স বা তার বেশি অর্ডারে সরাসরি ৳৩০ ছাড়!\n✅ ৫ বক্স বা তার বেশি অর্ডারে রাজশাহী শহর জুড়ে ডেলিভারি চার্জ সম্পূর্ণ ফ্রি!`;
+            }
+            if (m.includes('ডেলিভারি')) {
+                return `রাজশাহী শহর জুড়ে আমাদের নিজস্ব হোম ডেলিভারি চার্জ মাত্র ৳৪০। তবে ৫ বক্স বা তার বেশি অর্ডার করলে ডেলিভারি চার্জ সম্পূর্ণ ফ্রি! পণ্য হাতে পেয়ে দেখে মূল্য পরিশোধ (ক্যাশ অন ডেলিভারি) করতে পারবেন।`;
+            }
+            if (m.includes('এন্টিবায়োটিক') || m.includes('নিরাপদ') || m.includes('খামার')) {
+                return `জি, আমাদের 'জননী পোল্ট্রি ও ডেইরি' (প্রতিষ্ঠিত ১৯৯০, রাজশাহী)-এর প্রতিটি ডিম ১০০% এন্টিবায়োটিক গ্রোথ প্রমোটার (AGP) মুক্ত প্রাকৃতিক ফিড খাইয়ে উৎপাদিত। প্রতিটি ডিমে মানের স্ট্যাম্প থাকে এবং ১২ পিসের ফুড-গ্রেড প্লাস্টিক বক্সে প্যাকিং করা হয়।`;
+            }
+            return `আসসালামু আলাইকুম! আমি জননী এগস (Protein Hub)-এর AI সেলস ও সাপোর্ট অ্যাসিস্ট্যান্ট।\nআমি আপনাকে ডিমের দাম (লাল ৳১৭০, সাদা ৳১৬০), ছাড় (৩+ বক্সে ৳৩০ ছাড়), ডেলিভারি বা অর্ডার কনফার্ম করতে সাহায্য করতে পারি। কীভাবে সাহায্য করতে পারি?`;
+        }
+
+        async function handleChatSend(text) {
+            if (!text.trim()) return;
+            appendChatBubble('user', text);
+            activeChatsCount++;
+            saveAll();
+            updateStats();
+
+            if (!agentActive) {
+                appendChatBubble('bot', 'দুঃখিত, AI এজেন্টটি বর্তমানে পজ করা আছে। ড্যাশবোর্ড থেকে এজেন্টটি "সক্রিয়" করে পুনরায় চেষ্টা করুন।');
+                return;
+            }
+
+            showTypingIndicator();
+            const aiReply = await callGemini(text, AI_SYSTEM_PROMPT);
+            removeTypingIndicator();
+
+            appendChatBubble('bot', aiReply || getSmartFallbackReply(text));
+        }
+
+        function sendQuickPrompt(prompt) {
+            document.getElementById('chat-input').value = '';
+            handleChatSend(prompt);
+        }
+
+        function resetChat() {
+            document.getElementById('chat-messages').innerHTML = '';
+            appendChatBubble('bot', 'আসসালামু আলাইকুম! আমি প্রোটিন হাব (জননী এগস)-এর AI সেলস ও সাপোর্ট এজেন্ট।\nআজ আপনাকে কীভাবে সাহায্য করতে পারি? (লাল ডিম ৳১৭০, সাদা ডিম ৳১৬০ | ৩+ বক্সে ৳৩০ ছাড়)');
+        }
+
+        document.getElementById('chat-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const msg = input.value.trim();
+            if (!msg) return;
+            input.value = '';
+            handleChatSend(msg);
+        });
+
+        // Initial Boot
+        updateStatusUI();
+        updateStats();
+        renderCampaigns();
+        renderCRM();
+        resetChat();
+    </script>
+</body>
+</html>
