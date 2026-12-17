@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রোটিন হাব (Protein Hub) | জননী (Janani) নিরাপদ আমিষ ব্র্যান্ড</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        bengali: ['"Noto Sans Bengali"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            green: '#166534',      // Forest green
+                            greenDark: '#14532d',
+                            greenLight: '#dcfce7',
+                            amber: '#d97706',      // Warm egg-yolk amber/gold
+                            amberLight: '#fef3c7',
+                            cream: '#fffdf5',      // Crisp warm cream background
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans Bengali', sans-serif;
+            background-color: #fffdf5;
+            color: #1f2937;
+        }
+        /* Custom Scrollbar for Cart Drawer */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        /* Slide-over transition */
+        .drawer-open {
+            transform: translateX(0) !important;
+        }
+        .backdrop-open {
+            opacity: 1 !important;
+            pointer-events: auto !important;
+        }
+        /* Subtle float animation for hero illustration */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-brand-cream antialiased selection:bg-brand-amber selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-brand-green text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
+        <span><i class="fa-solid fa-truck-fast mr-1.5 text-amber-300"></i> রাজশাহী শহর জুড়ে দ্রুত হোম ডেলিভারি | ৩ বক্স অর্ডারে <strong>৳৩০ ছাড়</strong> ও ৫ বক্সে <strong>ফ্রি ডেলিভারি!</strong></span>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-green-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo & Name -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-green to-emerald-700 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <!-- Custom Egg + Leaf SVG Logo -->
+                        <svg class="w-7 h-7 text-amber-400" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C8.5 2 5 7.5 5 13c0 4.4 3.1 8 7 8s7-3.6 7-8c0-5.5-3.5-11-7-11zm0 17c-2.8 0-5-2.7-5-6 0-4.3 2.7-9 5-9s5 4.7 5 9c0 3.3-2.2 6-5 6z"/>
+                            <circle cx="12" cy="13.5" r="3" class="fill-amber-300"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold text-brand-green leading-none tracking-tight">প্রোটিন হাব <span class="text-sm sm:text-base font-bold text-brand-amber">(Protein Hub)</span></h1>
+                        <p class="text-[11px] sm:text-xs text-gray-500 font-medium mt-0.5">জননী (Janani) ব্র্যান্ডের নিরাপদ আমিষ মার্কেটপ্লেস</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-gray-700">
+                    <a href="#home" class="hover:text-brand-green transition-colors">হোম</a>
+                    <a href="#products" class="hover:text-brand-green transition-colors">পণ্যসমূহ</a>
+                    <a href="#why-safe" class="hover:text-brand-green transition-colors">কেন নিরাপদ</a>
+                    <a href="#coming-soon" class="hover:text-brand-green transition-colors">শীঘ্রই আসছে</a>
+                    <a href="#contact" class="hover:text-brand-green transition-colors">যোগাযোগ</a>
+                </nav>
+
+                <!-- Cart & Mobile Menu Buttons -->
+                <div class="flex items-center gap-3">
+                    <button id="open-cart-btn" class="relative flex items-center gap-2 bg-brand-green hover:bg-brand-greenDark text-white px-4 py-2.5 rounded-xl font-semibold text-sm shadow-sm transition-all active:scale-95">
+                        <i class="fa-solid fa-basket-shopping text-amber-300"></i>
+                        <span class="hidden sm:inline">কার্ট</span>
+                        <span id="cart-badge" class="bg-brand-amber text-white text-xs font-bold px-2 py-0.5 rounded-full min-w-[22px] text-center shadow-inner">০</span>
+                    </button>
+                    <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50" aria-label="মেনু">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-3 space-y-2 shadow-lg">
+            <a href="#home" class="block px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-green-50 hover:text-brand-green">হোম</a>
+            <a href="#products" class="block px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-green-50 hover:text-brand-green">পণ্যসমূহ</a>
+            <a href="#why-safe" class="block px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-green-50 hover:text-brand-green">কেন নিরাপদ</a>
+            <a href="#coming-soon" class="block px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-green-50 hover:text-brand-green">শীঘ্রই আসছে</a>
+            <a href="#contact" class="block px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-green-50 hover:text-brand-green">যোগাযোগ</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 bg-gradient-to-b from-green-50/80 via-brand-cream to-brand-cream">
+        <!-- Decorative blobs -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-72 h-72 rounded-full bg-amber-100/60 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-72 h-72 rounded-full bg-green-100/70 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                <!-- Hero Text -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white border border-green-200 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-brand-green shadow-sm mb-5">
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                        প্রোটিন হাব (Protein Hub) • জননী (Janani) নিরাপদ পণ্য লাইন
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 leading-[1.25] sm:leading-[1.2]">
+                        <span class="text-brand-amber">জননী এগস (Janani Eggs)</span> — ১০০% <span class="text-brand-green">এন্টিবায়োটিক মুক্ত</span> নিরাপদ ডিম
+                    </h2>
+                    <p class="mt-5 text-base sm:text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        <strong>Protein Hub (প্রোটিন হাব)</strong>-এর অধীনে <strong>জননী (Janani)</strong> ব্র্যান্ডের স্বাস্থ্যসম্মত লেয়ার ফার্মিং, নিরাপদ ফিড এবং ১২ পিসের হাইজিনিক প্লাস্টিক বক্স প্যাকেজিংয়ে রাজশাহী জুড়ে পৌঁছে যাচ্ছে খাঁটি ও পুষ্টিকর ডিম।
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#products" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-amber hover:bg-amber-600 text-white font-bold px-8 py-4 rounded-2xl shadow-lg shadow-amber-500/25 transition-all hover:-translate-y-0.5 text-base">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            এখনই অর্ডার করুন
+                        </a>
+                        <a href="#why-safe" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-green-50 text-brand-green border border-green-200 font-bold px-7 py-4 rounded-2xl transition-all text-base">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            কেন আমাদের ডিম নিরাপদ?
+                        </a>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto lg:mx-0">
+                        <div class="flex items-center justify-center lg:justify-start gap-2.5 bg-white/90 px-4 py-3 rounded-xl border border-green-100 shadow-sm">
+                            <i class="fa-solid fa-circle-check text-brand-green text-lg"></i>
+                            <span class="text-xs sm:text-sm font-bold text-gray-800">১০০% এন্টিবায়োটিক মুক্ত</span>
+                        </div>
+                        <div class="flex items-center justify-center lg:justify-start gap-2.5 bg-white/90 px-4 py-3 rounded-xl border border-green-100 shadow-sm">
+                            <i class="fa-solid fa-box-open text-brand-amber text-lg"></i>
+                            <span class="text-xs sm:text-sm font-bold text-gray-800">১২ পিসের হাইজিনিক বক্স</span>
+                        </div>
+                        <div class="flex items-center justify-center lg:justify-start gap-2.5 bg-white/90 px-4 py-3 rounded-xl border border-green-100 shadow-sm">
+                            <i class="fa-solid fa-motorcycle text-brand-green text-lg"></i>
+                            <span class="text-xs sm:text-sm font-bold text-gray-800">রাজশাহী জুড়ে হোম ডেলিভারি</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Illustration Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md animate-float">
+                        <div class="bg-white rounded-[2rem] p-6 sm:p-8 shadow-xl border border-amber-100 relative overflow-hidden">
+                            <div class="absolute top-4 right-4 bg-brand-amber text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                                ফ্রেশ স্টক
+                            </div>
+                            <!-- Attractive SVG Carton Illustration -->
+                            <svg viewBox="0 0 400 280" class="w-full h-auto drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Soft Background Circle -->
+                                <circle cx="200" cy="140" r="115" fill="#fef3c7" opacity="0.6"/>
+                                <!-- Hygienic Plastic Carton Base -->
+                                <rect x="45" y="125" width="310" height="105" rx="22" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/>
+                                <rect x="58" y="138" width="284" height="78" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                                
+                                <!-- Back Row Eggs (Red/Brown) -->
+                                <g transform="translate(82, 95)">
+                                    <ellipse cx="28" cy="48" rx="24" ry="32" fill="#c26d3b"/>
+                                    <ellipse cx="22" cy="38" rx="6" ry="12" fill="#e08e5a" opacity="0.5" transform="rotate(-15 22 38)"/>
+                                </g>
+                                <g transform="translate(142, 90)">
+                                    <ellipse cx="28" cy="48" rx="24" ry="32" fill="#b86130"/>
+                                    <ellipse cx="22" cy="38" rx="6" ry="12" fill="#d98552" opacity="0.5" transform="rotate(-15 22 38)"/>
+                                </g>
+                                <g transform="translate(202, 90)">
+                                    <ellipse cx="28" cy="48" rx="24" ry="32" fill="#d47944"/>
+                                    <ellipse cx="22" cy="38" rx="6" ry="12" fill="#f0a071" opacity="0.5" transform="rotate(-15 22 38)"/>
+                                </g>
+                                <g transform="translate(262, 95)">
+                                    <ellipse cx="28" cy="48" rx="24" ry="32" fill="#c26d3b"/>
+                                    <ellipse cx="22" cy="38" rx="6" ry="12" fill="#e08e5a" opacity="0.5" transform="rotate(-15 22 38)"/>
+                                </g>
+
+                                <!-- Front Row Eggs (White) -->
+                                <g transform="translate(110, 118)">
+                                    <ellipse cx="28" cy="48" rx="24" ry="32" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+                                    <ellipse cx="21" cy="37" rx="6" ry="11" fill="#f1f5f9" transform="rotate(-15 21 37)"/>
+                                </g>
+                                <g transform="translate(172, 115)">
+                                    <ellipse cx="28" cy="48" rx="24" ry="32" fill="#fffdf7" stroke="#e2e8f0" stroke-width="2"/>
+                                    <ellipse cx="21" cy="37" rx="6" ry="11" fill="#f1f5f9" transform="rotate(-15 21 37)"/>
+                                    <!-- Quality Stamp -->
+                                    <circle cx="31" cy="54" r="7" fill="none" stroke="#166534" stroke-width="1.5" stroke-dasharray="2 1"/>
+                                    <text x="31" y="56.5" font-size="6" fill="#166534" font-weight="bold" text-anchor="middle">PH</text>
+                                </g>
+                                <g transform="translate(234, 118)">
+                                    <ellipse cx="28" cy="48" rx="24" ry="32" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+                                    <ellipse cx="21" cy="37" rx="6" ry="11" fill="#f1f5f9" transform="rotate(-15 21 37)"/>
+                                </g>
+
+                                <!-- Front Transparent Rim Overlay -->
+                                <path d="M 45 165 Q 200 185 355 165 L 355 208 Q 355 230 333 230 L 67 230 Q 45 230 45 208 Z" fill="#166534" opacity="0.12"/>
+                                <rect x="130" y="192" width="140" height="26" rx="13" fill="#166534"/>
+                                <text x="200" y="209" font-size="10.5" fill="#ffffff" font-weight="bold" text-anchor="middle" font-family="Noto Sans Bengali, sans-serif">জননী এগস • ১২ পিস বক্স</text>
+                            </svg>
+
+                            <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-gray-500 font-medium">ব্র্যান্ড: জননী (Janani)</p>
+                                    <p class="text-sm font-bold text-brand-green">নিরাপত্তা স্ট্যাম্পযুক্ত</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs text-gray-500 font-medium">শুরু মাত্র</p>
+                                    <p class="text-xl font-extrabold text-brand-amber">৳১৬০ <span class="text-xs font-normal text-gray-500">/বক্স</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offer Banner -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 mb-12 relative z-20">
+        <div class="bg-gradient-to-r from-brand-green via-emerald-700 to-brand-green rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-green-600">
+            <div class="flex items-center gap-4 text-center md:text-left flex-col sm:flex-row">
+                <div class="w-14 h-14 rounded-2xl bg-brand-amber flex items-center justify-center text-white text-2xl shadow-lg shrink-0">
+                    <i class="fa-solid fa-gift"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold">৩ বক্স বা তার বেশি অর্ডারে বিশেষ ছাড়!</h3>
+                    <p class="text-green-100 text-sm sm:text-base mt-1">
+                        কার্টে মোট ৩ বক্স ডিম যোগ করলেই স্বয়ংক্রিয়ভাবে <strong class="text-amber-300">৳৩০ ছাড়</strong> পাবেন! এবং ৫ বক্সে <strong class="text-amber-300">ডেলিভারি চার্জ সম্পূর্ণ ফ্রি</strong>।
+                    </p>
+                </div>
+            </div>
+            <a href="#products" class="shrink-0 bg-white text-brand-green hover:bg-amber-50 font-bold px-6 py-3 rounded-xl shadow transition-all text-sm">
+                অফারটি নিন <i class="fa-solid fa-arrow-right ml-1"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-amber font-bold text-sm tracking-wide uppercase">Protein Hub • জননী এগস (Janani Eggs)</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-1">জননী (Janani) নিরাপদ ও তাজা ডিম</h2>
+                <p class="text-gray-600 mt-3 text-sm sm:text-base">
+                    <strong>Protein Hub</strong>-এর মাধ্যমে <strong>জননী এগস (Janani Eggs)</strong> সিরিজের লাল ও সাদা ডিম — সরাসরি নিরাপদ খামার থেকে আপনার পরিবারের জন্য।
+                </p>
+            </div>
+
+            <!-- Product Grid (Rendered dynamically via JS for easy editing) -->
+            <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Products will be injected here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us / Quality Assurance Section -->
+    <section id="why-safe" class="py-16 bg-white border-y border-green-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-green font-bold text-sm">কেন আমাদের থেকে নিবেন?</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-1">আমাদের গুণগত মান ও প্রতিশ্রুতি</h2>
+                <p class="text-gray-600 mt-3 text-sm sm:text-base">
+                    স্বাস্থ্য সুরক্ষায় আমরা কোনো আপস করি না। প্রতিটি ডিম আপনার হাতে পৌঁছানোর আগে মেনে চলা হয় কঠোর মাননিয়ন্ত্রণ।
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-brand-cream rounded-2xl p-6 border border-green-100 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-green-100 text-brand-green flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">এন্টিবায়োটিক মুক্ত ফিড</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        সম্পূর্ণ এন্টিবায়োটিক গ্রোথ প্রমোটার (AGP) ও ক্ষতিকর রাসায়নিকমুক্ত প্রাকৃতিক খাদ্য খাইয়ে মুরগি পালন করা হয়।
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-brand-cream rounded-2xl p-6 border border-green-100 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-brand-amber flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-house-chimney-crack"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">জননী (Janani) মান নিয়ন্ত্রণ</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        <strong>Protein Hub</strong> প্ল্যাটফর্মে <strong>জননী (Janani)</strong> ব্র্যান্ডের প্রতিটি পণ্য নিজস্ব তদারকি ও গুণগত মান যাচাইয়ের মাধ্যমে বাজারজাত করা হয়।
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-brand-cream rounded-2xl p-6 border border-green-100 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-green-100 text-brand-green flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-box"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">সুরক্ষিত প্লাস্টিক বক্স</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        ভাঙা বা নষ্ট হওয়া রোধে প্রতিটি ডিম ১২ পিসের ফুড-গ্রেড প্লাস্টিক বক্সে ও নিরাপদ সিলে প্যাকিং করা হয়।
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-brand-cream rounded-2xl p-6 border border-green-100 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-brand-amber flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">ক্যাশ অন ডেলিভারি</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        কোনো অগ্রিম পেমেন্টের ঝামেলা নেই। পণ্য হাতে পেয়ে দেখে নিশ্চিত হয়ে মূল্য পরিশোধ করার সুবিধা।
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coming Soon Section -->
+    <section id="coming-soon" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="bg-amber-100 text-brand-amber font-bold text-xs px-3 py-1 rounded-full">Protein Hub • শীঘ্রই আসছে</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-3">জননী (Janani) ব্র্যান্ডের আরও নিরাপদ আমিষ</h2>
+                <p class="text-gray-600 mt-2 text-sm sm:text-base">
+                    <strong>জননী এগস (Janani Eggs)</strong>-এর পাশাপাশি <strong>Protein Hub</strong>-এ খুব শীঘ্রই যুক্ত হচ্ছে জননী মিল্ক, জননী ফিশ ও জননী মিট।
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Item 1: Janani Milk -->
+                <div class="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm relative overflow-hidden flex flex-col justify-between group">
+                    <div class="absolute top-4 right-4 bg-gray-900/80 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm">
+                        শীঘ্রই আসছে
+                    </div>
+                    <div>
+                        <div class="h-36 rounded-2xl bg-blue-50 flex items-center justify-center mb-5 relative overflow-hidden">
+                            <svg class="w-24 h-24 opacity-80 group-hover:scale-105 transition-transform" viewBox="0 0 100 100">
+                                <rect x="36" y="25" width="28" height="60" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="3"/>
+                                <path d="M40 25 L42 15 L58 15 L60 25 Z" fill="#166534"/>
+                                <rect x="38" y="45" width="24" height="38" rx="4" fill="#e0f2fe"/>
+                                <text x="50" y="65" font-size="9" font-weight="bold" fill="#166534" text-anchor="middle">JANANI</text>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">জননী মিল্ক (Janani Milk)</h3>
+                        <p class="text-sm text-gray-500 mt-2">নিরাপদ ডেইরি খামারের ঘাস খাওয়া গরুর ভেজাল ও ক্ষতিকর উপাদানমুক্ত খাঁটি তরল দুধ।</p>
+                    </div>
+                    <button onclick="notifyUser('জননী মিল্ক (Janani Milk)')" class="mt-5 w-full py-2.5 rounded-xl border-2 border-brand-green text-brand-green hover:bg-brand-green hover:text-white font-bold text-sm transition-colors">
+                        <i class="fa-regular fa-bell mr-1.5"></i> আমাকে জানান
+                    </button>
+                </div>
+
+                <!-- Item 2: Janani Fish -->
+                <div class="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm relative overflow-hidden flex flex-col justify-between group">
+                    <div class="absolute top-4 right-4 bg-gray-900/80 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm">
+                        শীঘ্রই আসছে
+                    </div>
+                    <div>
+                        <div class="h-36 rounded-2xl bg-emerald-50 flex items-center justify-center mb-5 relative overflow-hidden">
+                            <svg class="w-24 h-24 opacity-80 group-hover:scale-105 transition-transform" viewBox="0 0 100 100">
+                                <path d="M20 50 Q45 20 80 50 Q45 80 20 50 Z" fill="#0d9488"/>
+                                <path d="M78 50 L92 35 L92 65 Z" fill="#0f766e"/>
+                                <circle cx="35" cy="46" r="3" fill="#ffffff"/>
+                                <path d="M48 35 Q55 50 48 65" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.5"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">জননী ফিশ (Janani Fish)</h3>
+                        <p class="text-sm text-gray-500 mt-2">ফরমালিন ও ক্ষতিকর রাসায়নিকমুক্ত, নিরাপদ জলাশয়ে চাষকৃত তাজা মাছ।</p>
+                    </div>
+                    <button onclick="notifyUser('জননী ফিশ (Janani Fish)')" class="mt-5 w-full py-2.5 rounded-xl border-2 border-brand-green text-brand-green hover:bg-brand-green hover:text-white font-bold text-sm transition-colors">
+                        <i class="fa-regular fa-bell mr-1.5"></i> আমাকে জানান
+                    </button>
+                </div>
+
+                <!-- Item 3: Janani Meat -->
+                <div class="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm relative overflow-hidden flex flex-col justify-between group">
+                    <div class="absolute top-4 right-4 bg-gray-900/80 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm">
+                        শীঘ্রই আসছে
+                    </div>
+                    <div>
+                        <div class="h-36 rounded-2xl bg-rose-50 flex items-center justify-center mb-5 relative overflow-hidden">
+                            <svg class="w-24 h-24 opacity-80 group-hover:scale-105 transition-transform" viewBox="0 0 100 100">
+                                <path d="M25 60 C25 35, 55 25, 72 42 C82 52, 75 72, 55 75 C38 77, 25 72, 25 60 Z" fill="#e11d48"/>
+                                <circle cx="58" cy="52" r="10" fill="#ffe4e6"/>
+                                <circle cx="58" cy="52" r="4" fill="#be123c"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">জননী মিট (Janani Meat)</h3>
+                        <p class="text-sm text-gray-500 mt-2">স্টেরয়েড ও এন্টিবায়োটিক মুক্ত, স্বাস্থ্যসম্মতভাবে প্রক্রিয়াজাত নিরাপদ মাংস।</p>
+                    </div>
+                    <button onclick="notifyUser('জননী মিট (Janani Meat)')" class="mt-5 w-full py-2.5 rounded-xl border-2 border-brand-green text-brand-green hover:bg-brand-green hover:text-white font-bold text-sm transition-colors">
+                        <i class="fa-regular fa-bell mr-1.5"></i> আমাকে জানান
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-brand-greenDark text-white pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-green-800">
+                <!-- Brand Info -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                            <i class="fa-solid fa-egg text-amber-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-extrabold leading-none">প্রোটিন হাব (Protein Hub)</h3>
+                            <p class="text-xs text-green-300 mt-0.5">জননী (Janani) নিরাপদ আমিষ ব্র্যান্ড</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-green-100/90 leading-relaxed">
+                        <strong>Protein Hub (প্রোটিন হাব)</strong> প্ল্যাটফর্মের অধীনে <strong>জননী (Janani)</strong> ব্র্যান্ডের ১০০% নিরাপদ, এন্টিবায়োটিক মুক্ত ও পুষ্টিকর আমিষ পৌঁছে দেওয়াই আমাদের অঙ্গীকার।
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-base font-bold text-amber-300 mb-4">প্রয়োজনীয় লিংক</h4>
+                    <ul class="space-y-2.5 text-sm text-green-100">
+                        <li><a href="#home" class="hover:text-white transition-colors">হোম</a></li>
+                        <li><a href="#products" class="hover:text-white transition-colors">আমাদের পণ্যসমূহ</a></li>
+                        <li><a href="#why-safe" class="hover:text-white transition-colors">কেন আমাদের ডিম নিরাপদ</a></li>
+                        <li><a href="#coming-soon" class="hover:text-white transition-colors">শীঘ্রই আসছে</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-base font-bold text-amber-300 mb-4">যোগাযোগ করুন</h4>
+                    <ul class="space-y-3 text-sm text-green-100">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-amber-400 mt-1"></i>
+                            <span>সাহেব বাজার / বোয়ালিয়া, রাজশাহী, বাংলাদেশ</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone text-amber-400"></i>
+                            <span>+৮৮০ ১৭০০-০০০০০০ (সকাল ৮টা - রাত ১০টা)</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-amber-400 text-base"></i>
+                            <span>হোয়াটসঅ্যাপে অর্ডার করতে পারেন</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs sm:text-sm text-green-200/80">
+                <p>© ২০২৬ <strong>প্রোটিন হাব (Protein Hub)</strong> | সকল পণ্য ব্র্যান্ড: <strong>জননী (Janani)</strong> — সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Shopping Cart Slide-Over Drawer -->
+    <div id="cart-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="px-6 py-4 bg-brand-green text-white flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-basket-shopping text-amber-300 text-lg"></i>
+                <h3 id="drawer-title" class="text-lg font-bold">আপনার শপিং কার্ট</h3>
+            </div>
+            <button id="close-cart-btn" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- VIEW 1: Cart Items View -->
+        <div id="cart-view" class="flex-1 flex flex-col overflow-hidden">
+            <!-- Scrollable Item List -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto custom-scrollbar p-5 space-y-4">
+                <!-- Cart items injected by JS -->
+            </div>
+
+            <!-- Cart Summary & Actions -->
+            <div id="cart-footer" class="p-5 bg-gray-50 border-t border-gray-200 space-y-3">
+                <!-- Discount progress hint -->
+                <div id="discount-hint" class="text-xs bg-amber-50 border border-amber-200 text-amber-800 px-3 py-2 rounded-xl font-medium">
+                    <!-- Dynamic message -->
+                </div>
+
+                <div class="space-y-1.5 text-sm">
+                    <div class="flex justify-between text-gray-600">
+                        <span>সাবটোটাল (<span id="summary-box-count">০</span> বক্স)</span>
+                        <span id="summary-subtotal" class="font-semibold text-gray-900">৳০</span>
+                    </div>
+                    <div id="summary-discount-row" class="hidden flex justify-between text-brand-green font-semibold">
+                        <span>বিশেষ ছাড় (৩+ বক্স)</span>
+                        <span id="summary-discount">-৳৩০</span>
+                    </div>
+                    <div class="flex justify-between text-gray-600">
+                        <span>ডেলিভারি চার্জ (রাজশাহী)</span>
+                        <span id="summary-delivery" class="font-semibold text-gray-900">৳৪০</span>
+                    </div>
+                    <div class="pt-2 border-t border-gray-200 flex justify-between text-base font-extrabold text-gray-900">
+                        <span>সর্বমোট</span>
+                        <span id="summary-total" class="text-brand-green">৳০</span>
+                    </div>
+                </div>
+
+                <button id="go-to-checkout-btn" class="w-full bg-brand-amber hover:bg-amber-600 text-white font-bold py-3.5 rounded-xl shadow-md transition-all text-sm">
+                    অর্ডার সম্পন্ন করুন <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- VIEW 2: Checkout Form View -->
+        <div id="checkout-view" class="hidden flex-1 flex flex-col overflow-hidden">
+            <div class="flex-1 overflow-y-auto custom-scrollbar p-5">
+                <button id="back-to-cart-btn" class="text-xs font-semibold text-brand-green hover:underline mb-4 inline-flex items-center gap-1">
+                    <i class="fa-solid fa-arrow-left"></i> কার্টে ফিরে যান
+                </button>
+
+                <form id="checkout-form" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">আপনার নাম <span class="text-red-500">*</span></label>
+                        <input type="text" id="cust-name" required placeholder="যেমন: মো: রফিকুল ইসলাম" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-2 focus:ring-green-200 outline-none text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">মোবাইল নাম্বার <span class="text-red-500">*</span></label>
+                        <input type="tel" id="cust-phone" required placeholder="০১৭XX-XXXXXX" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-2 focus:ring-green-200 outline-none text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">ডেলিভারি ঠিকানা (রাজশাহী) <span class="text-red-500">*</span></label>
+                        <textarea id="cust-address" required rows="3" placeholder="বাসা নং, রোড, এলাকা (যেমন: উপশহর, সেক্টর ২, রাজশাহী)" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-2 focus:ring-green-200 outline-none text-sm"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">অতিরিক্ত নোট (ঐচ্ছিক)</label>
+                        <input type="text" id="cust-note" placeholder="যেমন: বিকেল ৪টার পর ডেলিভারি দিলে ভালো হয়" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-2 focus:ring-green-200 outline-none text-sm">
+                    </div>
+
+                    <div class="bg-green-50 border border-green-200 rounded-xl p-3.5 flex items-center gap-3">
+                        <input type="radio" checked readonly class="accent-brand-green w-4 h-4">
+                        <div>
+                            <p class="text-sm font-bold text-brand-green">ক্যাশ অন ডেলিভারি (Cash on Delivery)</p>
+                            <p class="text-xs text-gray-600">পণ্য হাতে পেয়ে দেখে মূল্য পরিশোধ করুন।</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-xl p-3.5 border border-gray-200 text-sm">
+                        <div class="flex justify-between font-bold text-gray-900">
+                            <span>সর্বমোট প্রদেয় বিল:</span>
+                            <span id="checkout-total-display" class="text-brand-green">৳০</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-brand-green hover:bg-brand-greenDark text-white font-bold py-3.5 rounded-xl shadow-md transition-all text-sm">
+                        অর্ডার কনফার্ম করুন <i class="fa-solid fa-check-circle ml-1.5"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- VIEW 3: Order Confirmation View -->
+        <div id="confirmation-view" class="hidden flex-1 flex flex-col overflow-y-auto custom-scrollbar p-6 text-center">
+            <div class="w-16 h-16 bg-green-100 text-brand-green rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-2xl font-extrabold text-gray-900">ধন্যবাদ! অর্ডারটি সম্পন্ন হয়েছে</h3>
+            <p class="text-sm text-gray-600 mt-2">
+                আপনার অর্ডার আইডি: <strong id="conf-order-id" class="text-brand-green font-bold"></strong>
+            </p>
+
+            <div id="conf-summary-box" class="mt-6 bg-gray-50 border border-gray-200 rounded-2xl p-4 text-left text-sm space-y-2">
+                <!-- Summary injected by JS -->
+            </div>
+
+            <a id="whatsapp-order-link" href="#" target="_blank" rel="noopener noreferrer" class="mt-5 w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-3.5 rounded-xl shadow-md transition-all text-sm">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                হোয়াটসঅ্যাপেও অর্ডারটি পাঠান
+            </a>
+
+            <button id="continue-shopping-btn" class="mt-3 w-full py-3 rounded-xl border border-gray-300 text-gray-700 font-bold text-sm hover:bg-gray-50 transition-colors">
+                আরও কেনাকাটা করুন
+            </button>
+        </div>
+    </aside>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Demo WhatsApp number (change this to your real business number with country code 880)
+        const BUSINESS_WHATSAPP = "8801700000000";
+
+        // Product Catalog Data (Easily editable prices and details)
+        const PRODUCTS = [
+            {
+                id: 'red-eggs',
+                name: 'জননী লাল ডিম (Janani Red Eggs)',
+                subtitle: 'জননী এগস • ১২ পিস ফুড-গ্রেড প্লাস্টিক বক্স',
+                price: 170,
+                badge: 'Janani Eggs • বেস্ট সেলার',
+                badgeColor: 'bg-brand-amber text-white',
+                features: ['১০০% এন্টিবায়োটিক মুক্ত নিরাপদ ডিম', 'প্রাকৃতিক পুষ্টি ও গাঢ় কুসুম', 'স্ট্যাম্পযুক্ত আসল জননী ডিম'],
+                type: 'red'
+            },
+            {
+                id: 'white-eggs',
+                name: 'জননী সাদা ডিম (Janani White Eggs)',
+                subtitle: 'জননী এগস • ১২ পিস ফুড-গ্রেড প্লাস্টিক বক্স',
+                price: 160,
+                badge: 'Janani Eggs • জনপ্রিয়',
+                badgeColor: 'bg-brand-green text-white',
+                features: ['১০০% এন্টিবায়োটিক মুক্ত নিরাপদ ডিম', 'শিশুদের ও পরিবারের জন্য সেরা', 'স্ট্যাম্পযুক্ত আসল জননী ডিম'],
+                type: 'white'
+            }
+        ];
+
+        // Cart State
+        let cart = [];
+
+        // Helper: Convert English digits to Bengali digits
+        function toBengaliNumber(num) {
+            const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return String(num).replace(/\d/g, d => bnDigits[d]);
+        }
+
+        // Helper: Generate SVG Egg Box Illustration for Product Cards
+        function getEggCardSVG(type) {
+            const isRed = type === 'red';
+            const eggColor = isRed ? '#c26d3b' : '#ffffff';
+            const eggShadow = isRed ? '#e08e5a' : '#f1f5f9';
+            const strokeColor = isRed ? '#a8592d' : '#cbd5e1';
+            const bgGrad = isRed ? 'bg-amber-50/70' : 'bg-slate-50';
+
+            return `
+                <div class="${bgGrad} rounded-2xl p-4 flex items-center justify-center relative overflow-hidden">
+                    <svg viewBox="0 0 280 150" class="w-full max-w-[260px] h-auto drop-shadow-sm">
+                        <rect x="20" y="65" width="240" height="72" rx="16" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+                        <rect x="30" y="74" width="220" height="54" rx="12" fill="#f8fafc"/>
+                        <!-- Eggs -->
+                        <g transform="translate(46, 38)">
+                            <ellipse cx="22" cy="36" rx="18" ry="25" fill="${eggColor}" stroke="${strokeColor}" stroke-width="1.5"/>
+                            <ellipse cx="17" cy="27" rx="4" ry="8" fill="${eggShadow}" opacity="0.6" transform="rotate(-15 17 27)"/>
+                        </g>
+                        <g transform="translate(92, 34)">
+                            <ellipse cx="22" cy="36" rx="18" ry="25" fill="${eggColor}" stroke="${strokeColor}" stroke-width="1.5"/>
+                            <ellipse cx="17" cy="27" rx="4" ry="8" fill="${eggShadow}" opacity="0.6" transform="rotate(-15 17 27)"/>
+                        </g>
+                        <g transform="translate(138, 34)">
+                            <ellipse cx="22" cy="36" rx="18" ry="25" fill="${eggColor}" stroke="${strokeColor}" stroke-width="1.5"/>
+                            <ellipse cx="17" cy="27" rx="4" ry="8" fill="${eggShadow}" opacity="0.6" transform="rotate(-15 17 27)"/>
+                            <circle cx="24" cy="40" r="6" fill="none" stroke="#166534" stroke-width="1.2" stroke-dasharray="2 1"/>
+                            <text x="24" y="42.2" font-size="5" fill="#166534" font-weight="bold" text-anchor="middle">PH</text>
+                        </g>
+                        <g transform="translate(184, 38)">
+                            <ellipse cx="22" cy="36" rx="18" ry="25" fill="${eggColor}" stroke="${strokeColor}" stroke-width="1.5"/>
+                            <ellipse cx="17" cy="27" rx="4" ry="8" fill="${eggShadow}" opacity="0.6" transform="rotate(-15 17 27)"/>
+                        </g>
+                        <path d="M 20 98 Q 140 112 260 98 L 260 121 Q 260 137 244 137 L 36 137 Q 20 137 20 121 Z" fill="#166534" opacity="0.1"/>
+                        <rect x="85" y="108" width="110" height="20" rx="10" fill="#166534"/>
+                        <text x="140" y="121.5" font-size="8.5" fill="#ffffff" font-weight="bold" text-anchor="middle">জননী এগস • ১২ পিস</text>
+                    </svg>
+                </div>
+            `;
+        }
+
+        // Render Products into Grid
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = PRODUCTS.map(product => `
+                <article class="bg-white rounded-3xl p-6 border border-green-100 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between relative">
+                    <span class="absolute top-5 right-5 z-10 text-xs font-bold px-3 py-1 rounded-full shadow-sm ${product.badgeColor}">
+                        ${product.badge}
+                    </span>
+
+                    <div>
+                        ${getEggCardSVG(product.type)}
+
+                        <div class="mt-5">
+                            <h3 class="text-xl font-extrabold text-gray-900">${product.name}</h3>
+                            <p class="text-xs font-semibold text-gray-500 mt-1">${product.subtitle}</p>
+
+                            <div class="mt-3 flex items-baseline gap-1.5">
+                                <span class="text-3xl font-extrabold text-brand-green">৳${toBengaliNumber(product.price)}</span>
+                                <span class="text-sm text-gray-500 font-medium">/ প্রতি বক্স</span>
+                            </div>
+
+                            <ul class="mt-4 space-y-2 text-sm text-gray-600">
+                                ${product.features.map(f => `
+                                    <li class="flex items-center gap-2">
+                                        <i class="fa-solid fa-circle-check text-brand-amber text-xs"></i>
+                                        <span>${f}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-gray-100 flex items-center gap-3">
+                        <!-- Quantity Selector -->
+                        <div class="flex items-center border border-gray-200 rounded-xl bg-gray-50 overflow-hidden">
+                            <button type="button" onclick="adjustCardQty('${product.id}', -1)" class="w-10 h-11 flex items-center justify-center text-gray-600 hover:bg-gray-200 font-bold transition-colors">-</button>
+                            <input type="text" id="qty-${product.id}" value="1" readonly class="w-10 text-center bg-transparent font-bold text-gray-900 text-sm outline-none">
+                            <button type="button" onclick="adjustCardQty('${product.id}', 1)" class="w-10 h-11 flex items-center justify-center text-gray-600 hover:bg-gray-200 font-bold transition-colors">+</button>
+                        </div>
+
+                        <!-- Add to Cart Button -->
+                        <button type="button" onclick="addToCart('${product.id}')" class="flex-1 bg-brand-green hover:bg-brand-greenDark text-white font-bold h-11 rounded-xl shadow-sm transition-all active:scale-95 flex items-center justify-center gap-2 text-sm">
+                            <i class="fa-solid fa-cart-plus text-amber-300"></i>
+                            কার্টে যোগ করুন
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Adjust quantity input on product card
+        function adjustCardQty(productId, delta) {
+            const input = document.getElementById(`qty-${productId}`);
+            let val = parseInt(input.value, 10) || 1;
+            val = Math.max(1, Math.min(20, val + delta));
+            input.value = val;
+        }
+
+        // Show Toast Notification
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-brand-green' : 'bg-gray-900';
+            const icon = type === 'success' ? 'fa-circle-check text-amber-300' : 'fa-bell text-amber-400';
+
+            toast.className = `${bgColor} text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-sm font-medium transform translate-y-4 opacity-0 transition-all duration-300 pointer-events-auto max-w-xs`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Coming Soon Notify Action
+        function notifyUser(itemName) {
+            showToast(`"${itemName}" স্টকে আসার সাথে সাথেই আপনাকে জানানো হবে!`, 'info');
+        }
+
+        // Add Item to Cart
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            const qtyInput = document.getElementById(`qty-${productId}`);
+            const qty = parseInt(qtyInput.value, 10) || 1;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    type: product.type,
+                    qty: qty
+                });
+            }
+
+            qtyInput.value = 1; // reset card qty
+            updateCartUI();
+            showToast(`${product.name} (${toBengaliNumber(qty)} বক্স) কার্টে যোগ হয়েছে!`);
+        }
+
+        // Update Item Quantity in Cart Drawer
+        function updateCartItemQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            updateCartUI();
+        }
+
+        // Remove Item from Cart
+        function removeCartItem(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            updateCartUI();
+        }
+
+        // Calculate Totals
+        function calculateTotals() {
+            const totalBoxes = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const discount = totalBoxes >= 3 ? 30 : 0;
+            const delivery = totalBoxes === 0 ? 0 : (totalBoxes >= 5 ? 0 : 40);
+            const grandTotal = Math.max(0, subtotal - discount + delivery);
+
+            return { totalBoxes, subtotal, discount, delivery, grandTotal };
+        }
+
+        // Update Cart UI & Drawer
+        function updateCartUI() {
+            const { totalBoxes, subtotal, discount, delivery, grandTotal } = calculateTotals();
+
+            // Update Navbar Badge
+            document.getElementById('cart-badge').textContent = toBengaliNumber(totalBoxes);
+
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-20 h-20 rounded-full bg-gray-100 text-gray-300 flex items-center justify-center text-3xl mb-4">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-700">আপনার কার্টটি খালি</h4>
+                        <p class="text-sm text-gray-500 mt-1">নিরাপদ লাল বা সাদা ডিম কার্টে যোগ করুন।</p>
+                    </div>
+                `;
+                footer.classList.add('hidden');
+                return;
+            }
+
+            footer.classList.remove('hidden');
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-3 bg-white border border-gray-200 rounded-2xl p-3 shadow-xs">
+                    <div class="w-14 h-14 rounded-xl flex items-center justify-center shrink-0 ${item.type === 'red' ? 'bg-amber-50 text-amber-700' : 'bg-slate-100 text-slate-600'}">
+                        <i class="fa-solid fa-egg text-2xl"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-sm font-bold text-gray-900 truncate">${item.name}</h4>
+                        <p class="text-xs text-gray-500">৳${toBengaliNumber(item.price)} / বক্স</p>
+                        <div class="mt-2 flex items-center gap-2">
+                            <button onclick="updateCartItemQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs flex items-center justify-center">-</button>
+                            <span class="text-xs font-bold w-6 text-center">${toBengaliNumber(item.qty)}</span>
+                            <button onclick="updateCartItemQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs flex items-center justify-center">+</button>
+                        </div>
+                    </div>
+                    <div class="text-right flex flex-col items-end justify-between self-stretch">
+                        <button onclick="removeCartItem('${item.id}')" class="text-gray-400 hover:text-red-500 text-xs transition-colors" title="বাদ দিন">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                        <p class="text-sm font-extrabold text-brand-green">৳${toBengaliNumber(item.price * item.qty)}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // Discount progress hint
+            const hint = document.getElementById('discount-hint');
+            if (totalBoxes < 3) {
+                hint.innerHTML = `<i class="fa-solid fa-tags mr-1"></i> আরও <strong>${toBengaliNumber(3 - totalBoxes)} বক্স</strong> যোগ করলেই পাবেন <strong>৳৩০ ছাড়!</strong>`;
+            } else if (totalBoxes < 5) {
+                hint.innerHTML = `<i class="fa-solid fa-circle-check text-brand-green mr-1"></i> অভিনন্দন! <strong>৳৩০ ছাড়</strong> পেয়েছেন। আরও <strong>${toBengaliNumber(5 - totalBoxes)} বক্স</strong> নিলে ডেলিভারি ফ্রি!`;
+            } else {
+                hint.innerHTML = `<i class="fa-solid fa-star text-brand-amber mr-1"></i> অসাধারণ! আপনি <strong>৳৩০ ছাড়</strong> এবং <strong>ফ্রি ডেলিভারি</strong> উভয়ই পেয়েছেন!`;
+            }
+
+            // Summary numbers
+            document.getElementById('summary-box-count').textContent = toBengaliNumber(totalBoxes);
+            document.getElementById('summary-subtotal').textContent = `৳${toBengaliNumber(subtotal)}`;
+            
+            const discountRow = document.getElementById('summary-discount-row');
+            if (discount > 0) {
+                discountRow.classList.remove('hidden');
+                document.getElementById('summary-discount').textContent = `-৳${toBengaliNumber(discount)}`;
+            } else {
+                discountRow.classList.add('hidden');
+            }
+
+            document.getElementById('summary-delivery').textContent = delivery === 0 ? 'ফ্রি' : `৳${toBengaliNumber(delivery)}`;
+            document.getElementById('summary-total').textContent = `৳${toBengaliNumber(grandTotal)}`;
+            document.getElementById('checkout-total-display').textContent = `৳${toBengaliNumber(grandTotal)}`;
+        }
+
+        // Drawer Open/Close Controls
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartBackdrop = document.getElementById('cart-backdrop');
+        const cartView = document.getElementById('cart-view');
+        const checkoutView = document.getElementById('checkout-view');
+        const confirmationView = document.getElementById('confirmation-view');
+        const drawerTitle = document.getElementById('drawer-title');
+
+        function openDrawer() {
+            cartDrawer.classList.add('drawer-open');
+            cartBackdrop.classList.add('backdrop-open');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeDrawer() {
+            cartDrawer.classList.remove('drawer-open');
+            cartBackdrop.classList.remove('backdrop-open');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function showView(viewName) {
+            cartView.classList.add('hidden');
+            checkoutView.classList.add('hidden');
+            confirmationView.classList.add('hidden');
+
+            if (viewName === 'cart') {
+                cartView.classList.remove('hidden');
+                drawerTitle.textContent = 'আপনার শপিং কার্ট';
+            } else if (viewName === 'checkout') {
+                checkoutView.classList.remove('hidden');
+                drawerTitle.textContent = 'ডেলিভারি তথ্য দিন';
+            } else if (viewName === 'confirmation') {
+                confirmationView.classList.remove('hidden');
+                drawerTitle.textContent = 'অর্ডার কনফার্মেশন';
+            }
+        }
+
+        document.getElementById('open-cart-btn').addEventListener('click', () => {
+            showView('cart');
+            openDrawer();
+        });
+        document.getElementById('close-cart-btn').addEventListener('click', closeDrawer);
+        cartBackdrop.addEventListener('click', closeDrawer);
+
+        document.getElementById('go-to-checkout-btn').addEventListener('click', () => showView('checkout'));
+        document.getElementById('back-to-cart-btn').addEventListener('click', () => showView('cart'));
+        document.getElementById('continue-shopping-btn').addEventListener('click', () => {
+            showView('cart');
+            closeDrawer();
+        });
+
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Checkout Form Submission
+        document.getElementById('checkout-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (cart.length === 0) return;
+
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const note = document.getElementById('cust-note').value.trim();
+
+            const { totalBoxes, subtotal, discount, delivery, grandTotal } = calculateTotals();
+            const orderId = 'PH-' + Math.floor(100000 + Math.random() * 900000);
+
+            document.getElementById('conf-order-id').textContent = orderId;
+
+            const itemsSummaryHtml = cart.map(item => `
+                <div class="flex justify-between">
+                    <span>${item.name} × ${toBengaliNumber(item.qty)}</span>
+                    <span class="font-semibold">৳${toBengaliNumber(item.price * item.qty)}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('conf-summary-box').innerHTML = `
+                <div class="pb-2 border-b border-gray-200">
+                    <p><strong>নাম:</strong> ${name}</p>
+                    <p><strong>মোবাইল:</strong> ${phone}</p>
+                    <p><strong>ঠিকানা:</strong> ${address}</p>
+                    ${note ? `<p><strong>নোট:</strong> ${note}</p>` : ''}
+                </div>
+                <div class="py-2 space-y-1 border-b border-gray-200">
+                    ${itemsSummaryHtml}
+                </div>
+                <div class="pt-1 space-y-1">
+                    ${discount > 0 ? `<div class="flex justify-between text-brand-green"><span>ছাড়:</span><span>-৳${toBengaliNumber(discount)}</span></div>` : ''}
+                    <div class="flex justify-between"><span>ডেলিভারি চার্জ:</span><span>${delivery === 0 ? 'ফ্রি' : '৳' + toBengaliNumber(delivery)}</span></div>
+                    <div class="flex justify-between text-base font-extrabold text-gray-900 pt-1"><span>সর্বমোট বিল:</span><span class="text-brand-green">৳${toBengaliNumber(grandTotal)}</span></div>
+                </div>
+            `;
+
+            // Build WhatsApp Message Link
+            const itemsText = cart.map(i => `- ${i.name} (${i.qty} বক্স) = ৳${i.price * i.qty}`).join('\n');
+            const waMessage = `নতুন অর্ডার - Protein Hub (প্রোটিন হাব) | ব্র্যান্ড: জননী (Janani)\nঅর্ডার আইডি: ${orderId}\n\nনাম: ${name}\nমোবাইল: ${phone}\nঠিকানা: ${address}\n${note ? `নোট: ${note}\n` : ''}\nপণ্যসমূহ (Janani Eggs):\n${itemsText}\n\nসাবটোটাল: ৳${subtotal}\nছাড়: -৳${discount}\nডেলিভারি: ${delivery === 0 ? 'ফ্রি' : '৳' + delivery}\nসর্বমোট বিল: ৳${grandTotal}\nপেমেন্ট: ক্যাশ অন ডেলিভারি`;
+
+            document.getElementById('whatsapp-order-link').href = `https://wa.me/${BUSINESS_WHATSAPP}?text=${encodeURIComponent(waMessage)}`;
+
+            // Clear cart & form
+            cart = [];
+            updateCartUI();
+            this.reset();
+            showView('confirmation');
+        });
+
+        // Initial Render
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
